@@ -1,0 +1,144 @@
+/* ========================================
+   ESTILOS GENERALES DEL PORTAFOLIO
+   ======================================== */
+/* Archivo: App.css
+   Descripción: Estilos globales para el portafolio.
+   Incluye estilos para secciones, animaciones, hover y responsividad. */
+
+/* --- Configuración Base --- */
+/* Suaviza el desplazamiento al hacer clic en enlaces de navegación interna */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fuente principal del sitio */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Espaciado vertical para cada sección del portafolio */
+section {
+  padding: 80px 0;
+}
+
+/* --- Títulos de Sección --- */
+/* Centrados, con negrita y una línea decorativa azul debajo */
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+  font-weight: 700;
+  color: #333;
+  position: relative;
+}
+
+/* Línea decorativa debajo del título usando pseudo-elemento */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #007bff;
+  margin: 15px auto 0;
+  border-radius: 2px;
+}
+
+/* --- Efecto de Zoom en Imágenes --- */
+/* Contenedor que oculta el desbordamiento para el efecto de escala */
+.zoom-img {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Transición suave para la imagen al hacer hover */
+.zoom-img img {
+  transition: transform 0.4s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Escala la imagen al 115% cuando el cursor está encima */
+.zoom-img:hover img {
+  transform: scale(1.15);
+}
+
+/* --- Navbar --- */
+/* Estilo para el nombre de la marca en el navbar */
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* --- Sección Hero (Inicio) --- */
+/* Fondo con degradado azul, ocupa toda la pantalla en desktop */
+.hero-section {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+/* --- Tarjetas --- */
+/* Sombra suave y efecto de elevación al pasar el cursor */
+.card {
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Carrusel de Proyectos --- */
+/* Altura fija para que todas las imágenes del carrusel se vean uniformes */
+.carousel-item img {
+  height: 400px;
+  object-fit: cover;
+}
+
+/* --- Iconos de Redes Sociales --- */
+/* Tamaño fijo y efecto de escala al hover */
+.social-icon {
+  width: 50px;
+  height: 50px;
+  transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.2);
+}
+
+/* --- Elementos de Educación --- */
+/* Tarjeta con borde izquierdo azul para cada elemento educativo */
+.education-item {
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 4px solid #007bff;
+  background: #f8f9fa;
+  border-radius: 0 8px 8px 0;
+}
+
+/* ========================================
+   ESTILOS RESPONSIVOS
+   ======================================== */
+/* Ajustes para tablets y móviles (pantallas menores a 768px) */
+@media (max-width: 768px) {
+  /* Reduce el espaciado vertical de las secciones */
+  section {
+    padding: 50px 0;
+  }
+
+  /* Reduce la altura de las imágenes del carrusel */
+  .carousel-item img {
+    height: 250px;
+  }
+
+  /* La sección hero se adapta para no ocupar toda la pantalla */
+  .hero-section {
+    min-height: auto;
+    padding: 120px 0 60px;
+  }
+}

@@ -1,0 +1,14 @@
+Read the following links:
+1). https://brayanlopez8.github.io/
+2). https://antonsterling.sterdev.com/
+3). https://print-portfolio.vercel.app/
+To create a portfolio project with the following characteristics: 
+1). The portfolio is organized into sections, with the first being: Summary. The second: Projects. The third: Education. The fourth: Contacts.
+2). In the fourth section, a form must be enabled that allows users to contact me via a personal email account; however, this must follow a security protocol that prevents my email from being read directly and instead uses an encryption system, implemented using JavaScript.
+3). The portfolio must be responsive and adapt to any device, including computers, mobile devices, and tablets.
+4). Bootstrap will be used in its current version, along with Node.js and React.
+5). The “Contacts” section must also include images that serve as links to my LinkedIn page and my GitHub profile.
+6). For the “Projects” section, an image carousel will be used with links to each project in the GitHub repository, along with a live demo of the project on Vercel.
+7). Each image in the portfolio must feature zoom animations when the user hovers over it.
+8). The HTML page must also be optimized for SEO, and both the document itself and each individual file created (such as CSS styles and JavaScript functions) must be properly documented to clearly explain how each block of code works, so that it can be modified later if necessary.
+9). The entire website must be in Spanish.
