@@ -31,7 +31,7 @@ function Contacts() {
   const handleSubmit = (e) => {
     e.preventDefault();
     /* Encripta la dirección de correo usando cifrado César (desplazamiento +3) */
-    const encryptedEmail = encryptEmail('tu-correo@gmail.com');
+    const encryptedEmail = encryptEmail('danielgachasut@gmail.com');
     /* Prepara el asunto y cuerpo del mensaje codificado para URL */
     const subject = encodeURIComponent(`Mensaje de ${formData.nombre} desde tu portafolio`);
     const body = encodeURIComponent(
@@ -115,7 +115,7 @@ function Contacts() {
               <div className="d-flex justify-content-center gap-4">
                 {/* Enlace a LinkedIn con icono SVG y efecto de zoom */}
                 <a
-                  href="https://www.linkedin.com/in/tu-usuario"
+                  href="https://www.linkedin.com/in/jdgs25"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="zoom-img"
@@ -129,7 +129,7 @@ function Contacts() {
                 </a>
                 {/* Enlace a GitHub con icono SVG y efecto de zoom */}
                 <a
-                  href="https://github.com/tu-usuario"
+                  href="https://github.com/JDanielGS"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="zoom-img"

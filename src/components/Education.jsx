@@ -6,27 +6,46 @@
    Renderiza una lista de estudios con año, título, institución y descripción. */
 
 import React from 'react';
+import backendCert from '../assets/DesarrolloBackend.pdf';
+import backendMongoCert from '../assets/DesarrolloBackendMongoDB.pdf';
+import frontendCert from '../assets/DesarrolloFrontend.pdf';
+import iaCert from '../assets/DesarrolloIA.pdf';
 
-/* Lista de estudios y cursos realizados */
-/* Cada entrada contiene: año, título, institución y descripción */
 const educationList = [
   {
-    year: '2018 - 2022',
-    title: 'Ingeniería en Sistemas',
-    institution: 'Universidad Nacional',
-    description: 'Formación integral en desarrollo de software, bases de datos y arquitectura de sistemas.'
+    year: '2023 - 2028',
+    title: 'Licenciatura en Informática',
+    institution: 'Universidad Pedagógica y Tecnológica de Colombia',
+    description: 'Formación integral en desarrollo de software, bases de datos y diseño de experiencia de usuarios.',
+    certificate: null
   },
   {
-    year: '2023',
-    title: 'Curso Profesional de React',
-    institution: 'Plataforma de Cursos Online',
-    description: 'Aprendizaje avanzado de React, hooks, context API y desarrollo de aplicaciones modernas.'
+    year: '2026',
+    title: 'Curso Profesional de desarrollo Backend en MongoDB y NodeJS',
+    institution: 'SENA',
+    description: 'Desarrollo y consumo de APIRestful con NodeJS y manejo de base de datos NoSQL con MongoDB',
+    certificate: backendMongoCert
   },
   {
-    year: '2024',
-    title: 'Diplomado en Desarrollo Full Stack',
-    institution: 'Instituto Tecnológico',
-    description: 'Especialización en tecnologías frontend y backend con Node.js, Express y bases de datos.'
+    year: '2022',
+    title: 'Curso Profesional de desarrollo Backend',
+    institution: 'Fundación Carlos Slim',
+    description: 'Desarrollo de aplicaciones web especializada en procesos de comunicación con servidores haciendo uso de lenguajes como JavaScript, Java y Python',
+    certificate: backendCert
+  },
+  {
+    year: '2022',
+    title: 'Curso Profesional de Desarrollo Frontend',
+    institution: 'Fundación Carlos Slim',
+    description: 'Especialización en tecnologías frontend React, NodeJS y frameworks de diseño como bootstrap',
+    certificate: frontendCert
+  },
+  {
+    year: '2025',
+    title: 'Curso Profesional de Desarrollo en Inteligencia Artificial',
+    institution: 'Fundación Carlos Slim',
+    description: 'Formación en fundamentos de inteligencia artificial, machine learning y aplicaciones prácticas con Python.',
+    certificate: iaCert
   }
 ];
 
@@ -34,25 +53,29 @@ function Education() {
   return (
     <section id="educacion" className="bg-light">
       <div className="container">
-        {/* Título de la sección */}
         <h2 className="section-title">Educación</h2>
         <div className="row justify-content-center">
           <div className="col-lg-8">
-            {/* Recorre la lista de estudios y renderiza cada elemento */}
             {educationList.map((item, index) => (
-              <div key={index} className="education-item zoom-img">
+              <div key={index} className="education-item">
                 <div className="d-flex justify-content-between align-items-start flex-wrap">
                   <div>
-                    {/* Título del estudio o curso */}
                     <h4 className="mb-1">{item.title}</h4>
-                    {/* Institución educativa */}
                     <h6 className="text-primary mb-2">{item.institution}</h6>
-                    {/* Descripción del contenido del estudio */}
                     <p className="text-muted mb-0">{item.description}</p>
                   </div>
-                  {/* Año o período como etiqueta (badge) */}
                   <span className="badge bg-primary fs-6 mt-2 mt-md-0">{item.year}</span>
                 </div>
+                {item.certificate && (
+                  <div className="certificate-wrapper mt-3">
+                    <embed
+                      src={item.certificate}
+                      type="application/pdf"
+                      className="certificate-embed"
+                      title={`Certificado - ${item.title}`}
+                    />
+                  </div>
+                )}
               </div>
             ))}
           </div>

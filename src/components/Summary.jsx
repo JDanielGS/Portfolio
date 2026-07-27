@@ -16,7 +16,7 @@ function Summary() {
         <div className="zoom-img mb-4" style={{ width: '200px', height: '200px', margin: '0 auto', borderRadius: '50%' }}>
           <img
             src="https://via.placeholder.com/200"
-            alt="Foto de perfil de [Tu Nombre]"
+            alt="Foto de perfil de José Daniel Gacha Suta"
             className="rounded-circle"
             style={{ width: '200px', height: '200px', objectFit: 'cover' }}
           />

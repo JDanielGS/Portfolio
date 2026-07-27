@@ -10,6 +10,7 @@ import React from 'react';
 import Navbar from './components/Navbar';
 import Summary from './components/Summary';
 import Projects from './components/Projects';
+import Technologies from './components/Technologies';
 import Education from './components/Education';
 import Contacts from './components/Contacts';
 import Footer from './components/Footer';
@@ -23,6 +24,8 @@ function App() {
       <Summary />
       {/* Carrusel de proyectos con enlaces a GitHub y Vercel */}
       <Projects />
+      {/* Cuadrícula de tecnologías usadas y por estudiar */}
+      <Technologies />
       {/* Lista de formación académica */}
       <Education />
       {/* Formulario de contacto e iconos de redes sociales */}
