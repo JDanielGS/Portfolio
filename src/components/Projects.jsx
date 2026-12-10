@@ -7,6 +7,8 @@
    Las imágenes tienen efecto de zoom al pasar el cursor. */
 
 import React from 'react';
+import CapturaTienda from '../assets/CapturaTienda.PNG'
+import CapturaIA from '../assets/CapturaIdea.PNG'
 
 /* Lista de proyectos del portafolio */
 /* Cada objeto contiene: id, título, descripción, imagen, enlace a GitHub y enlace a demo */
@@ -14,18 +16,18 @@ const projects = [
   {
     id: 1,
     title: 'Proyecto 1',
-    description: 'Descripción breve del primer proyecto. Aplicación web desarrollada con React y Node.js.',
-    image: 'https://via.placeholder.com/800x400/007bff/ffffff?text=Proyecto+1',
-    github: 'https://github.com/tu-usuario/proyecto-1',
-    demo: 'https://proyecto-1.vercel.app'
+    description: 'Sistema de tienda virtual con elementos de almacenamiento en MongoDB usando React junto a NodeJS para poder realizar el proyecto en el apartado Frontend y Backend',
+    image: CapturaTienda,
+    github: 'https://github.com/JDanielGS/mi_tienda',
+    demo: '#'
   },
   {
     id: 2,
     title: 'Proyecto 2',
-    description: 'Descripción breve del segundo proyecto. Plataforma responsiva con Bootstrap.',
-    image: 'https://via.placeholder.com/800x400/28a745/ffffff?text=Proyecto+2',
-    github: 'https://github.com/tu-usuario/proyecto-2',
-    demo: 'https://proyecto-2.vercel.app'
+    description: 'Plataforma encargada de generar ideas mediante el uso de inteligencia artificial en local haciendo uso de Ollama, React, NodeJS y SQLite para la administración de la página.',
+    image: CapturaIA,
+    github: 'https://github.com/JDanielGS/Idea_Studio_AI',
+    demo: '#'
   },
   {
     id: 3,

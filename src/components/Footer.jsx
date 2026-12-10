@@ -12,7 +12,7 @@ function Footer() {
       <div className="container">
         {/* Muestra el año actual automáticamente con la función getFullYear() */}
         <p className="mb-0">
-          &copy; {new Date().getFullYear()} [Tu Nombre] - Todos los derechos reservados.
+          &copy; {new Date().getFullYear()} José Daniel Gacha Suta - Todos los derechos reservados.
         </p>
       </div>
     </footer>
