@@ -1,0 +1,34 @@
+# Dependencias locales (se instalan dentro del contenedor)
+node_modules/
+
+# Artefactos de compilación (se generan dentro del contenedor)
+dist/
+build/
+
+# Control de versiones y metadatos
+.git/
+.gitignore
+.gitattributes
+
+# Entornos y secretos
+.env
+.env.local
+.env.*.local
+
+# Logs y cachés
+*.log
+.vite/
+coverage/
+.nyc_output/
+
+# Configuración de IDE / sistema operativo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Docker (no es necesario dentro de la imagen)
+Dockerfile
+docker-compose*.yml
+.dockerignore

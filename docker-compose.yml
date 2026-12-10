@@ -1,0 +1,15 @@
+# ========================================
+# EJECUCIÓN EN PRODUCCIÓN
+# ========================================
+# Uso: docker compose up --build -d
+# Acceso: http://localhost:8080 (o http://IP-DEL-EQUIPO:8080 desde otros dispositivos)
+services:
+  portafolio:
+    build:
+      context: .
+      target: production
+    image: portafolio-proyecto8:latest
+    container_name: portafolio-proyecto8
+    ports:
+      - "8080:80"
+    restart: unless-stopped

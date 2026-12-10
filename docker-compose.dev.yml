@@ -1,0 +1,21 @@
+# ========================================
+# EJECUCI�"N EN DESARROLLO (hot reload)
+# ========================================
+# Uso: docker compose -f docker-compose.dev.yml up
+# Acceso: http://localhost:3000 (o http://IP-DEL-EQUIPO:3000 desde otros dispositivos)
+services:
+  portafolio-dev:
+    image: node:20-alpine
+    container_name: portafolio-proyecto8-dev
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "3000:3000"
+    environment:
+      - DOCKER=true
+      - CHOKIDAR_USEPOLLING=true
+    stdin_open: true
+    tty: true
