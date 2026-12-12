@@ -10,6 +10,8 @@ import backendCert from '../assets/DesarrolloBackend.pdf';
 import backendMongoCert from '../assets/DesarrolloBackendMongoDB.pdf';
 import frontendCert from '../assets/DesarrolloFrontend.pdf';
 import iaCert from '../assets/DesarrolloIA.pdf';
+import codeIaCert from '../assets/CertificadoCodigoIA.pdf';
+import redesCert from '../assets/CertificadoRedesSeguridad.pdf';
 
 const educationList = [
   {
@@ -43,9 +45,23 @@ const educationList = [
   {
     year: '2025',
     title: 'Curso Profesional de Desarrollo en Inteligencia Artificial',
-    institution: 'Fundación Carlos Slim',
+    institution: 'Big School',
     description: 'Formación en fundamentos de inteligencia artificial, machine learning y aplicaciones prácticas con Python.',
     certificate: iaCert
+  },
+  {
+    year: '2026',
+    title: 'Curso Profesional de Generación de Código con Inteligencia Artificial',
+    institution: 'SENA',
+    description: 'Formación especializada en generación y revisión de código generado con Inteligencia Artificial',
+    certificate: codeIaCert
+  },
+  {
+    year: '2026',
+    title: 'Curso Profesional de Redes y Seguridad',
+    institution: 'SENA',
+    description: 'Formación en fundamentos de redes, configuración de servicios y buenas prácticas de seguridad informática.',
+    certificate: redesCert
   }
 ];
 

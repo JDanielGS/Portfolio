@@ -1,21 +1,26 @@
 # ========================================
-# EJECUCI�"N EN DESARROLLO (hot reload)
+# EJECUCIÓN EN DESARROLLO (hot reload)
 # ========================================
 # Uso: docker compose -f docker-compose.dev.yml up
 # Acceso: http://localhost:3000 (o http://IP-DEL-EQUIPO:3000 desde otros dispositivos)
+name: portfolio-dev
+
 services:
   portafolio-dev:
-    image: node:20-alpine
-    container_name: portafolio-proyecto8-dev
+    image: node:22-alpine
+    container_name: portafolio-dev
     working_dir: /app
     volumes:
+      # Monta el código del proyecto para recargar los cambios en vivo
       - .:/app
+      # Conserva node_modules dentro del contenedor (evita conflictos con el host)
       - /app/node_modules
-    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    command: sh -c "npm install --no-audit --no-fund && npm run dev -- --host 0.0.0.0"
     ports:
       - "3000:3000"
     environment:
       - DOCKER=true
       - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
     stdin_open: true
     tty: true

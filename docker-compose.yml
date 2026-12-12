@@ -2,14 +2,19 @@
 # EJECUCIÓN EN PRODUCCIÓN
 # ========================================
 # Uso: docker compose up --build -d
-# Acceso: http://localhost:8080 (o http://IP-DEL-EQUIPO:8080 desde otros dispositivos)
+# Acceso: http://localhost:6060 (o http://IP-DEL-EQUIPO:6060 desde otros dispositivos)
+#
+# Para usar otro puerto en un equipo donde el 6060 esté ocupado,
+# crea un archivo .env (ver .env.example) y ajusta PORTAFOLIO_PORT.
+name: portfolio
+
 services:
   portafolio:
     build:
       context: .
       target: production
-    image: portafolio-proyecto8:latest
-    container_name: portafolio-proyecto8
+    image: portafolio:latest
+    container_name: portafolio
     ports:
-      - "8080:80"
+      - "${PORTAFOLIO_PORT:-6060}:80"
     restart: unless-stopped

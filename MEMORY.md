@@ -13,10 +13,10 @@
   - Iconos de redes (LinkedIn/GitHub) y estilos/animaciones en `src/App.css`.
 
 ## Stack y dependencias
-- **Runtime build:** Node.js 20 (Alpine en Docker), Vite 6, `@vitejs/plugin-react`.
+- **Runtime build:** Node.js 22 (Alpine en Docker), Vite 6 (6.4.6 en lock), `@vitejs/plugin-react`.
 - **UI:** React 19, Bootstrap 5.3.3 (CSS + bundle JS), Bootstrap Icons (CDN en `index.html`).
 - **Servidor producción:** Nginx 1.27 (Alpine) sirviendo `dist/` como SPA.
-- Gestor: npm (`package-lock.json` presente). `type: module`.
+- Gestor: npm (`package-lock.json` v3). `type: module`.
 
 ## Estructura relevante
 ```
@@ -32,23 +32,24 @@ proyecto_8/
 │  ├─ components/             # Navbar, Summary, Projects, Technologies, Education, Contacts, Footer
 │  └─ utils/encryption.js     # encryptEmail/decryptEmail (César +3)
 ├─ public/                    # (vacío o assets públicos estáticos)
-├─ Dockerfile                 # Multi-stage: build (node:20-alpine) -> production (nginx)
-├─ docker-compose.yml         # Producción: puerto 8080->80, restart unless-stopped
-├─ docker-compose.dev.yml     # Desarrollo: puerto 3000, hot reload, volumen montado
+├─ Dockerfile                 # Multi-stage: node:22-alpine -> nginx:1.27-alpine
+├─ docker-compose.yml         # Producción: puerto ${PORTAFOLIO_PORT:-6060}->80, proyecto "portfolio"
+├─ docker-compose.dev.yml     # Desarrollo: puerto 3000, hot reload, proyecto "portfolio-dev"
+├─ .env.example               # Plantilla para cambiar PORTAFOLIO_PORT
 ├─ nginx.conf                 # SPA fallback, gzip, cache de /assets/, headers básicos
 ├─ .dockerignore              # Excluye node_modules, dist, .git, .env, IDE, etc.
-└─ README.md                  # Instrucciones básicas de ejecución
+└─ README.md                  # Instrucciones de ejecución y personalización
 ```
 
 ## Estado de dockerización
-- **Dockerización completa y verificada (estructura/config):**
-  - `Dockerfile` multi-etapa: compila con Node dentro del contenedor (`npm ci` + `npm run build`) y sirve con Nginx. No requiere Node en el host.
-  - `docker-compose.yml` para producción (imagen `portafolio-proyecto8:latest`, contenedor `portafolio-proyecto8`, healthcheck en Dockerfile).
-  - `docker-compose.dev.yml` para desarrollo con hot reload (monta código, conserva `node_modules` en volumen anónimo, `CHOKIDAR_USEPOLLING=true` para compatibilidad Windows/FS).
-  - `nginx.conf` con `try_files` para SPA, compresión gzip, caché inmutable para assets hasheados y `no-cache` para `index.html`.
+- **Dockerización completa y verificada (2026-12-11):**
+  - `Dockerfile` multi-etapa: `node:22-alpine` ejecuta `npm ci` + `npm run build`; `nginx:1.27-alpine` sirve `dist/`. No requiere Node en el host.
+  - `HEALTHCHECK` usa `http://127.0.0.1/` (no `localhost`, porque en Alpine resuelve primero a IPv6 y nginx escucha en IPv4).
+  - `docker-compose.yml`: imagen/contenedor `portafolio`, puerto `6060` configurable con `PORTAFOLIO_PORT`, `restart: unless-stopped`. (El 8080 estaba ocupado por otro proyecto en el equipo de desarrollo).
+  - `docker-compose.dev.yml`: hot reload montando el código, `node_modules` en volumen anónimo, `CHOKIDAR_USEPOLLING=true` y `WATCHPACK_POLLING=true` para Windows. Proyecto separado `portfolio-dev` para no colisionar con producción.
+  - `nginx.conf`: `try_files` para SPA, gzip, caché inmutable para assets con hash y `no-cache` para `index.html`.
   - `.dockerignore` evita copiar dependencias/artefactos/secretos al contexto.
-- **Validaciones realizadas en esta revisión:** `docker compose config` OK para ambos compose; `npm run build` OK (genera `dist/`).
-- Nota: no se ejecutó `docker build` completo aquí (depende del daemon/tiempo), pero la configuración es coherente y lista para usar.
+- **Validaciones realizadas:** `docker compose config` OK; `docker compose build` OK; contenedor en estado `healthy`; `GET /` 200; fallback SPA 200; JS/CSS/PNG/PDF 200 con tipos correctos; renderizado real con Chrome headless tanto en producción (6060) como en desarrollo (3000), incluyendo los certificados nuevos.
 
 ## Comandos necesarios
 
@@ -56,7 +57,7 @@ proyecto_8/
 Requisitos: Docker + Docker Compose.
 
 ```bash
-# Producción (build + serve con Nginx) — acceso: http://localhost:8080
+# Producción (build + serve con Nginx) — acceso: http://localhost:6060
 docker compose up --build -d
 
 # Ver estado/logs
@@ -73,16 +74,24 @@ docker compose -f docker-compose.dev.yml up
 docker compose -f docker-compose.dev.yml down
 ```
 
-Acceso desde otro dispositivo en la misma red: `http://IP-DEL-EQUIPO:8080` (prod) o `http://IP-DEL-EQUIPO:3000` (dev).
+Cambiar el puerto en un equipo donde 6060 esté ocupado:
+```bash
+copy .env.example .env   # Windows
+# cp .env.example .env   # Linux/macOS
+# editar PORTAFOLIO_PORT y ejecutar:
+docker compose up -d
+```
+
+Acceso desde otro dispositivo en la misma red: `http://IP-DEL-EQUIPO:6060` (prod) o `http://IP-DEL-EQUIPO:3000` (dev).
 
 Alternativa sin Compose:
 ```bash
-docker build -t portafolio-proyecto8 .
-docker run -d -p 8080:80 --name portafolio-proyecto8 portafolio-proyecto8
-docker stop portafolio-proyecto8 && docker rm portafolio-proyecto8
+docker build -t portafolio:latest .
+docker run -d -p 6060:80 --name portafolio --restart unless-stopped portafolio:latest
+docker stop portafolio && docker rm portafolio
 ```
 
-### Sin Docker (requiere Node.js 20+ y npm)
+### Sin Docker (requiere Node.js 22+ y npm)
 ```bash
 npm install        # instalar dependencias
 npm run dev        # servidor desarrollo (http://localhost:3000)
@@ -91,9 +100,11 @@ npm run preview    # previsualizar build
 ```
 
 ## Notas / gotchas
-- El build genera assets grandes (PDFs/imágenes en `src/assets` se empaquetan en `dist/assets`); esto es esperado por los certificados embebidos.
+- El build genera assets grandes (PDFs/imágenes en `src/assets` se empaquetan en `dist/assets`); esto es esperado por los certificados embebidos (el PDF de IA pesa ~8.7 MB).
 - `vite.config.js` abre el navegador solo cuando no existe `DOCKER=true`.
+- En producción, cualquier cambio de contenido requiere `docker compose up --build -d` para reconstruir la imagen; en desarrollo se recarga solo.
+- Certificados añadidos: `CertificadoCodigoIA.pdf` (SENA, Generación de Código con IA) y `CertificadoRedesSeguridad.pdf` (SENA, Redes y Seguridad), ambos importados en `Education.jsx`. Se corrigió una referencia inexistente (`iaCertSena`) que rompía el renderizado.
 - La "encriptación" del correo es solo ofuscación en cliente (César +3); no protege el correo frente a un atacante decidido.
 - Algunos textos/placeholders del portafolio (Proyecto 3/4, URLs demo/vercel, meta `og:url`/canonical) son genéricos y pueden requerir actualización de contenido.
-- Hay artefactos locales (`dist/`, `node_modules/`) en el workspace; están ignorados por git/docker según corresponde.
+- El `node_modules` local puede estar incompleto; es irrelevante para Docker porque `.dockerignore` lo excluye y las dependencias se instalan dentro de la imagen.
 - Repositorio git: rama `main`, remoto `origin`/`get` -> `https://github.com/JDanielGS/Portfolio.git`.

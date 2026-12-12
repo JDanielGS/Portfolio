@@ -12,15 +12,6 @@ function Summary() {
   return (
     <section id="resumen" className="hero-section">
       <div className="container text-center">
-        {/* Foto de perfil con efecto de zoom circular */}
-        <div className="zoom-img mb-4" style={{ width: '200px', height: '200px', margin: '0 auto', borderRadius: '50%' }}>
-          <img
-            src="https://via.placeholder.com/200"
-            alt="Foto de perfil de José Daniel Gacha Suta"
-            className="rounded-circle"
-            style={{ width: '200px', height: '200px', objectFit: 'cover' }}
-          />
-        </div>
         {/* Título principal y descripción profesional */}
         <h1 className="display-4 fw-bold mb-3">Hola, soy José Daniel Gacha Suta</h1>
         <p className="lead fs-5 mb-4">

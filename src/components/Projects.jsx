@@ -9,6 +9,7 @@
 import React from 'react';
 import CapturaTienda from '../assets/CapturaTienda.PNG'
 import CapturaIA from '../assets/CapturaIdea.PNG'
+import ImagenBiblioteca from '../assets/CapturaBiblioteca.png'
 
 /* Lista de proyectos del portafolio */
 /* Cada objeto contiene: id, título, descripción, imagen, enlace a GitHub y enlace a demo */
@@ -32,10 +33,10 @@ const projects = [
   {
     id: 3,
     title: 'Proyecto 3',
-    description: 'Descripción breve del tercer proyecto. Aplicación full stack con base de datos.',
-    image: 'https://via.placeholder.com/800x400/ffc107/000000?text=Proyecto+3',
-    github: 'https://github.com/tu-usuario/proyecto-3',
-    demo: 'https://proyecto-3.vercel.app'
+    description: 'Aplicación desarrollada en JavaSpringBoot junto con asistencia de agentes de IA OpenCode que permite la administración de inventario, solicitudes de libros y cobro de deudas generadas por préstamos atrasados',
+    image: ImagenBiblioteca,
+    github: 'https://github.com/JDanielGS/Biblioteca-San-Fernando.git',
+    demo: '#'
   },
   {
     id: 4,
